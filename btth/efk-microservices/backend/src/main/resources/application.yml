@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: storex-backend
+logging:
+  fluentd:
+    host: ${FLUENTD_HOST:localhost}
+    port: ${FLUENTD_PORT:24224}

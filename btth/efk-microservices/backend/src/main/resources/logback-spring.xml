@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <springProperty name="FLUENT_HOST" source="logging.fluentd.host" defaultValue="fluentd"/>
+  <springProperty name="FLUENT_PORT" source="logging.fluentd.port" defaultValue="24224"/>
+  <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+    <encoder class="net.logstash.logback.encoder.LogstashEncoder"/>
+  </appender>
+  <appender name="FLUENT" class="ch.qos.logback.more.appenders.DataFluentAppender">
+    <filter class="ch.qos.logback.classic.filter.ThresholdFilter"><level>INFO</level></filter>
+    <tag>backend</tag>
+    <label>application</label>
+    <remoteHost>${FLUENT_HOST}</remoteHost>
+    <port>${FLUENT_PORT}</port>
+    <useEventTime>true</useEventTime>
+    <additionalField><key>service_name</key><value>backend</value></additionalField>
+  </appender>
+  <logger name="com.storex" level="INFO"/>
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="FLUENT"/>
+  </root>
+</configuration>
